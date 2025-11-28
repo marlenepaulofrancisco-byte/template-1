@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/logo/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <title>Advisor & Life Coach</title>
+
+    <style>
+        /*AS MINHAS CORES*/
+        * {
+            /*Cores do topo1*/
+            --barra: #262626;
+            --fonte: #E0E0E0;
+            --btn_verde: #82B440;
+            --btn_laranja: #F9AB31;
+            --fundo-corpo: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--fundo-corpo);
+        }
+
+        .fundo-preto {
+            background-color: var(--barra);
+        }
+
+        .bg-opc {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .btn_verde {
+            background-color: var(--btn_verde);
+        }
+
+        .bg-img {
+            background-image: url("img/1.png");
+            background-size: cover;
+        }
+
+        .bg-img2 {
+            background-image: url("img/2.png");
+            background-size: cover;
+        }
+
+        .bg-img3 {
+            background-image: url("img/1.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .btn-laranja {
+            background-color: var(--btn_laranja);
+        }
+
+        .bg-laranja {
+            background-color: var(--btn_laranja);
+        }
+
+        .bg-outline-laranja {
+            outline: var(--btn_laranja) 0.5px solid;
+        }
+
+        .text-laranja {
+            color: var(--btn_laranja);
+        }
+
+        /*HERO*/
+
+        #heroCarousel nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+
+        }
+
+
+        .cta {
+            padding-top: 12rem;
+        }
+
+        .carousel-item {
+            height: 40rem;
+        }
+
+        .bg-img2 .cta {
+            padding-left: 13rem;
+        }
+
+        #menu ul li {
+            position: relative;
+            list-style: none;
+        }
+
+        #menu li::before {
+            content: "";
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            transform: translateY(-50%) scale(0);
+            width: 6px;
+            height: 6px;
+            background: var(--btn_laranja);
+            border-radius: 50%;
+            transition: transform 0.2s ease;
+        }
+
+        #menu li:hover::before {
+            transform: translateY(-50%) scale(1);
+        }
+
+        #menu ul li.active::before {
+            transform: translateY(-50%) scale(1);
+        }
+
+        .al::after{
+            content: "»";
+           color: #262626;
+        }
+
+       
+footer {
+            --fundo_color: #333333;
+
+
+        }
+
+        .col-6 li::before {
+
+            content: "";
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            border-left: 8px solid #ffc107;
+            margin-right: 8px;
+            vertical-align: middle;
+            transform: translateY(-50%);
+            transition: transform .4s ease;
+
+
+        }
+
+        .col-6 li:hover {
+            transform: translateX(8px);
+            transition: transform .4s ease;
+        }
+
+       
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- TOPO1 -->
+
+    <div class="navbar fundo-preto p-2 fixed-top px-3 flex-wrap mb-4">
+        <img src="img/topo1/evanto.PNG" alt="">
+
+        <p class="text-white m-0 fs-5 ">Limited time offer, Buy XTRA WordPress theme only
+            <span class="fw-bold text-white">$39</span>
+        </p>
+
+        <button class="btn btn_verde">Download XTRA Theme</button>
+    </div>
+
+    <!-- HERO SECTION -->
+
+    <div id="heroCarousel" class="pt-5 carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+
+
+        <nav class="navbar p-5  bg-opc mt-5">
+            <h1 class="text-white">XTRA.</h1>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="d-flex align-items-center justify-content-between gap-5" id="menu">
+                <ul class="d-flex align-items-center justify-content-between gap-5 px-5">
+                    <li class="text-laranja">
+                        <a class="text-white fw-bold text-decoration-none" href="#">HOME</a>
+                    </li>
+                    <li class="">
+                        <a class="text-white fw-bold text-decoration-none" href="#">ABOUT</a>
+                    </li>
+                    <li class="">
+                        <a class="text-white fw-bold text-decoration-none" href="#">SERVICES</a>
+                    </li>
+                    <li class="">
+                        <a class="text-white fw-bold text-decoration-none" href="#">FAQ</a>
+                    </li>
+                    <li class="">
+                        <a class="text-white fw-bold text-decoration-none" href="#">BLOG</a>
+                    </li>
+                    <li class="">
+                        <a class="text-white fw-bold text-decoration-none" href="#">SHOP</a>
+                    </li>
+                    <li class="">
+                        <a class="text-white fw-bold text-decoration-none" href="#">CONTACT</a>
+                    </li>
+                    <li class="">
+                        <a class="" href="#">
+                            <img src="img/ICONS/search.png" alt="" width="25" height="25">
+                        </a>
+                    </li>
+                </ul>
+                <button class="btn btn-laranja rounded-pill px-4 py-3 text-white shadow">Let's Talk</button>
+            </div>
+        </nav>
+
+        <div class="home w-100 bg-dark">
+            <div class="p-2" style="margin-top: 9.6rem; background-color: #f9f9f9;">
+                <a href="index.html" class="al text-white">
+                    <i class="bi bi-house-fill text-dark fs-4 ms-3 p-3"></i>
+                </a>
+                Contact
+            </div>
+
+        </div>
+
+
+          
+
+    </div>
+<div id="sobre" class="d-flex justify-content-center align-items-center flex-column">
+
+        <img src="img/curva.PNG" alt="" class="pb-4">
+        <h1 class="pb-3 fw-bold">Get in touch with us</h1>
+
+    </div>
+
+
+    <div id="localizacao" class="w-100 d-flex align-items-center justify-content-center">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3942.510142051207!2d13.250278830528266!3d-8.832003771197328!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1a51f3eedec3a519%3A0x808a3583b5bcc056!2sLivraria%20Paulinas!5e0!3m2!1spt-PT!2sao!4v1763651902387!5m2!1spt-PT!2sao"
+        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" class="rounded w-75"></iframe>
+    </div>
+
+      <!-- FOOTER SECTION -->
+
+  <footer class="pt-5">
+        <div class="container-fluid my-5">
+            <div class="row">
+
+                <!-- Coluna XTRA -->
+                <div class="col-md-4 mb-4 ps-5 me-">
+                    <h1 class="display-5 text-body fw-bold">XTRA.</h1>
+                    <p class="fs-6 text-body">
+                        A company is any entity that engages in business.
+                        Companies can be structured in different ways. For example, your
+                        company can be a sole proprietorship, a partnership, or a corporation.
+                    </p>
+                    <div class="d-flex gap-2 pt-2">
+                        <a href="#" class="btn btn-warning rounded-circle text-white"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-warning rounded-circle text-white"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="btn btn-warning rounded-circle text-white"><i
+                                class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Coluna Useful Links -->
+                <div class="a col-md-4 mb-4">
+                    <h5 class="text-laranja fw-bold fs-3 pb-5">Useful Links</h5>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <ul class="list-unstyled text-body">
+                                <li class="mb-1"><a href="#" class=" text-decoration-none text-body">About Us</a></li>
+                                <li class="mb-1"><a href="#" class=" text-decoration-none text-body">Social Network</a>
+                                </li>
+                                <li class="mb-1"><a href="#" class="text-decoration-none text-body">News</a></li>
+                                <li class="mb-1"><a href="#" class="text-decoration-none text-body">Free Callback</a>
+                                </li>
+                                <li class="mb-1"><a href="#" class="text-decoration-none text-body">Research</a></li>
+                                <li class="mb-1"><a href="#" class="text-decoration-none text-body">Contact Us</a></li>
+                                <li class="mb-1"><a href="#" class="text-decoration-none text-body">Terms</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Team</a></li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Maps</a></li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Careers</a></li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Policy</a></li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Business Guides</a>
+                                </li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Events</a></li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Connect</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Office -->
+                <div class="a col-md-4 mb-4">
+                    <h5 class="text-laranja fw-bold fs-3 pb-5">Office</h5>
+                    <ul class="list-unstyled">
+                        <li class="text-body mb-3 d-flex align-items-center gap-1">
+                            <span class="rounded-circle btn-warning p-1 ">
+                                <i class="bi bi-geo-alt-fill text-white"></i>
+                            </span>121 King Street, NewYork
+                        </li>
+
+                        <li class="text-body mb-3 d-flex align-items-center gap-1">
+                            <span class="rounded-circle btn-warning p-1">
+                                <i class="bi bi-telephone-fill text-white"></i>
+                            </span>+1(800) 333 44 55
+                        </li>
+
+                        <li class="text-body mb-3 d-flex align-items-center gap-1">
+                            <span class="rounded-circle btn-warning p-1">
+                                <i class="bi bi-envelope-fill text-white "></i>
+                            </span>newyork@gmail.com
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <div class="direita d-flex w-100 fundo-preto align-items-center justify-content-between p-3">
+        <p class="mb-0 text-white">Copyright © 2025 Xtra Theme. All Rights Reserved.</p>
+        <div class="d-inline">
+            <p class="text-white">Privacy Policy | Contact Us</p>
+        </div>
+    </div>
+    
+
+
+
+    <script src="js/bootstrap.bundle.min.js">
+
+    </script>
+
+
+
+</body>
+
+</html>

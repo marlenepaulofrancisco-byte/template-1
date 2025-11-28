@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/logo/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <title>Advisor & Life Coach</title>
+
+    <style>
+        /*AS MINHAS CORES*/
+        * {
+            /*Cores do topo1*/
+            --barra: #262626;
+            --fonte: #E0E0E0;
+            --btn_verde: #82B440;
+            --btn_laranja: #F9AB31;
+            --fundo-corpo: #FFFFFF;
+        }
+
+        body {
+            background-color: var(--fundo-corpo);
+        }
+
+        .fundo-preto {
+            background-color: var(--barra);
+        }
+
+        .bg-opc {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .btn_verde {
+            background-color: var(--btn_verde);
+        }
+
+        .bg-img {
+            background-image: url("img/1.png");
+            background-size: cover;
+        }
+
+        .bg-img2 {
+            background-image: url("img/2.png");
+            background-size: cover;
+        }
+
+        .bg-img3 {
+            background-image: url("img/1.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .btn-laranja {
+            background-color: var(--btn_laranja);
+        }
+
+        .bg-laranja {
+            background-color: var(--btn_laranja);
+        }
+
+        .bg-outline-laranja {
+            outline: var(--btn_laranja) 0.5px solid;
+        }
+
+        .text-laranja {
+            color: var(--btn_laranja);
+        }
+
+        /*HERO*/
+
+        #heroCarousel nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+
+        }
+
+
+
+
+        .cta {
+            padding-top: 12rem;
+        }
+
+        .carousel-item {
+            height: 40rem;
+        }
+
+        .bg-img2 .cta {
+            padding-left: 13rem;
+        }
+
+        #menu ul li {
+            position: relative;
+            list-style: none;
+        }
+
+        #menu li::before {
+            content: "";
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            transform: translateY(-50%) scale(0);
+            width: 6px;
+            height: 6px;
+            background: var(--btn_laranja);
+            border-radius: 50%;
+            transition: transform 0.2s ease;
+        }
+
+        #menu li:hover::before {
+            transform: translateY(-50%) scale(1);
+        }
+
+        #menu ul li.active::before {
+            transform: translateY(-50%) scale(1);
+        }
+
+        /*SOBRE*/
+        #sobre {
+            padding-block: 12rem;
+        }
+
+        /*STARTED*/
+        #started {
+            margin-block: 16rem;
+        }
+
+        /*WORK*/
+        #work {
+            margin-block: 16rem;
+        }
+
+        #work span {
+            color: var(--btn_laranja);
+            font-size: 5rem;
+        }
+
+        #work strong {
+            font-size: 2rem;
+        }
+
+        #work p {
+            font-size: 1.5rem;
+        }
+
+        /*TESTIMONIALS*/
+        #testim {
+            margin-block: 8rem;
+        }
+
+        .border-color {
+            border-color: var(--btn_laranja);
+        }
+
+        /*LABELS*/
+
+        #labels {
+            margin-block: 12rem;
+        }
+
+        /*FOOTER*/
+
+        footer {
+            background-color: #F7F7F7;
+            padding-top: 10rem;
+
+
+        }
+
+        .col-6 li::before {
+
+            content: "";
+            display: inline-block;
+            width: 0;
+            height: 0;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            border-left: 8px solid #ffc107;
+            margin-right: 8px;
+            vertical-align: middle;
+            transform: translateY(-50%);
+            transition: transform .4s ease;
+
+
+        }
+
+        .col-6 li:hover {
+            transform: translateX(8px);
+            transition: transform .4s ease;
+        }
+
+        .a h5 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .a h5::after {
+
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 16px;
+            /* distância abaixo do texto */
+            width: 50px;
+            /* comprimento da barra */
+            height: 4px;
+            /* espessura da barra */
+            background-color: #ffc107;
+            /* cor amarela */
+            border-radius: 2px;
+            /* cantos arredondados */
+            transition: width 0.4s ease;
+            /* animação suave */
+        }
+
+        ul li {
+            list-style: none;
+
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .fundo_color {
+            background-color: var(--fundo_color);
+        }
+
+        /* 1 por vista (mobile) */
+        .carousel-wrapper {
+            overflow: hidden;
+        }
+
+        .carousel-inner {
+            will-change: transform;
+        }
+
+        /* cada card default: 100% (1 por vista) */
+        .adv-card {
+            flex: 0 0 90%;
+            box-sizing: border-box;
+        }
+
+        /* tablet: 2 por vista */
+        @media (min-width: 576px) {
+            .adv-card {
+                flex: 0 0 50%;
+            }
+        }
+
+        /* desktop: 3 por vista */
+        @media (min-width: 992px) {
+            .adv-card {
+                flex: 0 0 33.3333%;
+            }
+        }
+
+        /* pequenas decorações */
+        .adv-card img {
+            display: block;
+            margin: 0 auto;
+        }
+
+        .adv-prev,
+        .adv-next {
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TOPO1 -->
+
+    <div class="navbar fundo-preto p-2 fixed-top px-3 flex-wrap mb-4">
+        <img src="img/topo1/evanto.PNG" alt="">
+
+        <p class="text-white m-0 fs-5 ">Limited time offer, Buy XTRA WordPress theme only
+            <span class="fw-bold text-white">$39</span>
+        </p>
+
+        <button class="btn btn_verde">Download XTRA Theme</button>
+    </div>
+
+    <!-- HERO SECTION -->
+
+    <div id="heroCarousel" class="pt-5 carousel slide position-relative" data-bs-ride="carousel"
+        data-bs-interval="3000">
+
+
+        <div class="carousel-inner">
+
+            <button class="carousel-control-prev " type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+            <nav class="navbar p-5  bg-opc">
+                <h1 class="text-white">XTRA.</h1>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="d-flex align-items-center justify-content-between gap-5" id="menu">
+                    <ul class="d-flex align-items-center justify-content-between gap-5 px-5">
+                        <li class="text-laranja">
+                            <a class="text-white fw-bold text-decoration-none" href="#">HOME</a>
+                        </li>
+                        <li class="">
+                            <a class="text-white fw-bold text-decoration-none" href="#">ABOUT</a>
+                        </li>
+                        <li class="">
+                            <a class="text-white fw-bold text-decoration-none" href="#">SERVICES</a>
+                        </li>
+                        <li class="">
+                            <a class="text-white fw-bold text-decoration-none" href="#">FAQ</a>
+                        </li>
+                        <li class="">
+                            <a class="text-white fw-bold text-decoration-none" href="#">BLOG</a>
+                        </li>
+                        <li class="">
+                            <a class="text-white fw-bold text-decoration-none" href="#">SHOP</a>
+                        </li>
+                        <li class="">
+                            <a class="text-white fw-bold text-decoration-none" href="#">CONTACT</a>
+                        </li>
+                        <li class="">
+                            <a class="" href="#">
+                                <img src="img/ICONS/search.png" alt="" width="25" height="25">
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="btn btn-laranja rounded-pill px-4 py-3 text-white shadow">Let's Talk</button>
+                </div>
+            </nav>
+
+            <div class="carousel-item bg-img active">
+                <div class="cta d-flex justify-content-between align-items-center flex-column">
+                    <h3 class="text-white">Let's Talk</h3>
+                    <h1 class="text-white" style="font-size: 3.5rem;">Build strategies,</h1>
+                    <h1 class="text-white" style="font-size: 3.5rem;">Build your business.</h1>
+                    <div class="botoes d-flex gap-5">
+                        <button class="btn bg-outline-laranja rounded-pill text-white fw-bold">Get Started</button>
+                        <button class="btn bg-laranja rounded-pill fw-bold">Our Rates</button>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item bg-img2">
+                <div class="cta">
+                    <h6 class="text-white">24 DEC at Royal Hall</h6>
+                    <h5 class="text-white" style="font-size: 3.5rem;">Find Your Path <br> to a Brighter</h5>
+                    <h5 class="text-white" style="font-size: 3.5rem;">Financial Future</h5>
+                    <div class="botoes d-flex gap-5">
+                        <button class="btn bg-outline-laranja rounded-pill text-white fw-bold">View Details</button>
+                        <button class="btn bg-laranja rounded-pill fw-bold">Buy Ticket</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="container-fluid d-flex align-items-center justify-content-between gap-4"
+            style="position: relative;">
+            <div class="caixa shadow w-25 p-5 bg-white text-white rounded"
+                style="position: absolute;  left: 2rem; height: 14rem;">
+                <h1 class="text-laranja">12</h1>
+                <p class="text-secondary">Years of Experience</p>
+            </div>
+
+            <div class="caixa shadow p-5 bg-dark text-white rounded d-flex align-items-center justify-content-between"
+                style="position: absolute; left: 25rem; width: 68%;height: 14rem; background: linear-gradient(45deg, #ff9900 0%, #ffffff 80%);">
+
+                <div class="">
+                    <h4>Do you need </h4>
+                    <h2>Business Strategy?</h2>
+                </div>
+
+                <div>
+                    <h5 class="text-dark text-end">Call us for free</h5>
+                    <h2 class="text-dark fw-bold">+1(800) 333 44 55</h2>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <!-- SOBRE SECTION -->
+    <div id="sobre" class="d-flex justify-content-center align-items-center flex-column ">
+
+        <img src="img/curva.PNG" alt="" class="pb-4">
+        <h1 class="pb-3 fw-bold">About Xtra</h1>
+
+        <h5 class="w-75 text-center">
+            A consultant is a <strong>professional</strong> who provides professional or
+            expert <strong>advice</strong> in a particular such <br> as security, management, law, accountancy,
+            human resources, <strong>marketing</strong>, finance
+        </h5>
+
+        <button class="btn btn-laranja rounded-pill p-4 w-15 text-white fw-bold mt-5">Learn More</button>
+
+        <div class="container-fluid d-flex align-items-center justify-content-between gap-4 "
+            style="position: relative; height: fit-content;">
+            <div class="caixa shadow p-5 bg-white text-white rounded"
+                style="position: absolute;  left: 7rem; height: 20rem; width:37.3%; top: 15rem;">
+                <div class="bg-dark w-100 text-center position-relative">
+                    <div class="bg-laranja position-absolute p-4 rounded-circle" style="top: -7rem; right: 9rem;">
+                        <img src="img/ICONS/strategy.png" alt="" width="80" height="80">
+                    </div>
+                </div>
+
+                <div class="p-5 text-center">
+                    <h2 class="text-dark w-100 fw-bold">Business Strategy</h2>
+                    <p class="text-secondary fs-5">A consultant is a professional job</p>
+                    <button class="btn btn-laranja text-dark p-3 rounded-pill w-50">Learn more</button>
+                </div>
+            </div>
+
+            <div class="caixa shadow p-5 bg-white text-dark rounded "
+                style="position: absolute; top: 15rem;left: 46rem; height: 20rem; width:37.3%;">
+
+                <div class="position-relative">
+                    <div class="bg-laranja position-absolute p-4 rounded-circle" style="top: -7rem; right: 9rem;">
+                        <img src="img/ICONS/target.png" alt="" width="80" height="80">
+                    </div>
+
+
+                </div>
+                
+                <div class="p-5 text-center">
+<h2 class="text-dark w-100 fw-bold">Business Goal</h2>
+                <p class="text-secondary fs-5 w-100">Your Business goal is important for us</p>
+
+                <button class="btn btn-laranja text-dark p-3 rounded-pill w-50">Learn more</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- STARTED SECTION -->
+    <div class="d-flex bg-img3 " id="started">
+
+        <div class="bg-opc w-100 d-flex justify-content-center align-items-center flex-column" style="height: 50rem;">
+            <h1 class="p-5 text-white text-center" style="font-size: 5rem;">It’s About Your <strong>Life <br></strong>Not
+                <strong>Just </strong>Your Money
+            </h1>
+
+            <button class="btn btn-laranja rounded-pill fw-bold p-3">Get Started</button>
+        </div>
+
+        
+    </div>
+
+    <!-- WORK SECTION -->
+
+    <div class="d-flex align-items-center justify-content-between flex-wrap" id="work">
+
+         <div class="container-fluid d-flex align-items-center justify-content-between gap-4 "
+            style="position: relative;">
+           
+            <div class="caixa shadow p-5 bg-dark text-white rounded d-flex align-items-center justify-content-between"
+                style="position: absolute; left: 4rem; top: -23rem; width: 96%;height: 14rem; background: linear-gradient(45deg, #ffffff 30%,  #ff9900 80%);">
+
+                <div class="">
+                    <h1 class="text-dark fw-bold">Our Results </h1>
+                    <p class="text-secondary fs-5">What we done?</p>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between gap-5 p-2">
+                   <div class="d-flex align-items-center justify-content-center flex-column">
+                       <p class="d-flex align-items-center fs-1 text-secondary"><span class="text-dark fw-bold">23</span>+</p>
+                       <p class="fw-bold">Pro Advisors</p>
+                   </div>
+
+                   <div class="d-flex align-items-center justify-content-center flex-column">
+                       <p><span class="text-dark fw-bold fs-3">12</span></p>
+                       <p class="fw-bold fs-3">Years</p>
+                   </div>
+
+                   <div class="d-flex align-items-center justify-content-center flex-column">
+                       <p class="d-flex align-items-center fs-1 text-secondary"><span class="text-dark fw-bold">67</span>k</p>
+                       <p class="fw-bold">Happy Clients</p>
+                   </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="imagem d-flex align-items-start justify-content-start">
+            <img src="img/txt.PNG" alt="">
+        </div>
+
+        <div class="texto d-flex align-items-center justify-content-between flex-row p-3 w-75">
+            <div class="d-flex align-items-center flex-column">
+                <div>
+                    <div class="title">
+                        <span>1.</span>
+                        <strong>Appointment</strong>
+                    </div>
+                    <p class="w-75 text-secondary ps-5">Business advisory service advises <br>current and future
+                        businesses prospects of a client</p>
+                </div>
+                <div>
+                    <div class="title">
+                        <span>2.</span>
+                        <strong>Proposal</strong>
+                    </div>
+                    <p class="w-75 text-secondary ps-5">Business advisory service advises <br> current and future
+                        businesses prospects of a client.</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center flex-column">
+                <div>
+                    <div class="title">
+                        <span>3.</span>
+                        <strong>Sign a Contract</strong>
+                    </div>
+                    <p class="w-75 text-secondary ps-5">Business advisory service advises <br> current and future
+                        businesses prospects of a client</p>
+                </div>
+                <div>
+                    <div class="title">
+                        <span>4.</span>
+                        <strong>Consultation</strong>
+                    </div>
+                    <p class="w-75 text-secondary ps-5">Business advisory service advises <br> current and future
+                        businesses prospects of a client</p>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <!-- TALK SECTION -->
+
+    <div id="talk" class="d-flex align-items-center justify-content-between">
+        <div class="img" bg-primary>
+            <img src="img/vi.jpg" alt="" width="680" height="680" class=""
+                style="border-bottom-right-radius: 1.5rem; border-top-right-radius: 1.5rem;">
+        </div>
+
+        <div class="text w-100" style="height: 42rem;">
+            <div class="d-flex align-items-center justify-content-between flex-column">
+
+                <div>
+                    <h4 class="text-secondary py-5 mt-2 text-start w-100">Let's Talk</h4>
+                    <h1 class="pb-2 fw-bold" style="font-size: 3.2rem;">The Better <br> We Know You, <br> The More We
+                        Can Do</h1>
+                    <p class="w-75 text-secondary" style="font-size: 1.3rem;">A consultant is a professional who <br>
+                        provides professional or expert advice <br> in a particular area such as
+                        security, <br> management, law, accountancy, <br> human resources, marketing & finance.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- TESTIMONIALS SECTION -->
+
+    <div id="testim" class="d-flex align-items-center justify-content-between flex-column">
+        <img src="img/curva.PNG" alt="" class="pb-4">
+        <h1 class="pb-3 fw-bold ">Testimonials</h1>
+
+        <p class="fs-5">Read what our <strong>happy clients </strong>said about us</p>
+
+        <div class="carousel slide align-items-center justify-content-center" data-bs-ride="carousel"
+            id="testiCarousel">
+            <div class="carousel-inner   ">
+
+
+
+                <div class="carousel-indicators w-100 m-0">
+                    <button type="button" data-bs-target="#testiCarousel" data-bs-slide-to="0"
+                        class="active bg-secondary rounded-circle" style="width: .5rem; height: .5rem;"></button>
+                    <button type="button" data-bs-target="#testiCarousel" data-bs-slide-to="1"
+                        class="bg-secondary rounded-circle" style="width: .5rem; height: .5rem;"></button>
+                    <button type="button" data-bs-target="#testiCarousel" data-bs-slide-to="2"
+                        class="bg-secondary rounded-circle" style="width: .5rem; height: .5rem;"></button>
+                </div>
+
+                <div class="carousel-item active">
+                    <div class="d-flex align-items-center justify-content-center flex-column gap-5 h-100 text-center"
+                        style="width: 100vw;">
+                        <div class="bg-laranja w-50 py-5 rounded">
+                            <p class="w-100 text-white ">I just wanted to share a quick note and let you know that you
+                                guys do a <br> really good job. I’m
+                                glad I decided to work with you. It’s really great how <br> easy your websites are to
+                                update and
+                                manage. I never have any problem <br> at all</p>
+                        </div>
+
+                        <div>
+                            <img src="img/pexels-724211268-34685002.jpg" alt="" width="80" height="80"
+                                class="rounded-pill border border-3 border-color border-warning">
+                            <h4 class="text-laranja">Jane Aninston</h4>
+                            <p>CEO of Company</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item ">
+                    <div class="d-flex align-items-center justify-content-center flex-column gap-5 h-100 text-center"
+                        style="width: 100vw;">
+                        <div class="bg-laranja w-50 py-5 rounded">
+                            <p class="w-100 text-white ">I just wanted to share a quick note and let you know that you
+                                guys do a <br> really good job. I’m
+                                glad I decided to work with you. It’s really great how <br> easy your websites are to
+                                update and
+                                manage. I never have any problem <br> at all</p>
+                        </div>
+
+                        <div>
+                            <img src="img/pexels-blitzboy-1040880.jpg" alt="" width="80" height="80"
+                                class="rounded-pill border border-3 border-color border-warning">
+                            <h4 class="text-laranja">Alex Burgos</h4>
+                            <p>Designer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item w-100">
+                    <div class="d-flex align-items-center justify-content-center flex-column gap-5 h-100 text-center"
+                        style="width: 100vw;">
+                        <div class="bg-laranja w-50 py-5 rounded">
+                            <p class="w-100 text-white ">I just wanted to share a quick note and let you know that you
+                                guys do a <br> really good job. I’m
+                                glad I decided to work with you. It’s really great how <br> easy your websites are to
+                                update and
+                                manage. I never have any problem <br> at all</p>
+                        </div>
+
+                        <div>
+                            <img src="img/pexels-ramon-rangel-661975902-34675467.jpg" alt="" width="80" height="80"
+                                class="rounded-pill border border-3 border-color border-warning">
+                            <h4 class="text-laranja ">Peter Lows</h4>
+                            <p>Businessman</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="carousel-control-prev " type="button" data-bs-target="#testiCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-laranja rounded-pill" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next " type="button" data-bs-target="#testiCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-laranja rounded-pill" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ADVISORS SECTION -->
+
+    <div class="d-flex align-items-center justify-content-between" id="advisors">
+        <div class="team bg-laranja rounded p-5" style="width: 28%; height: 22rem;">
+            <h1 class="p-3 text-end text-white fw-bold ">Advisors</h1>
+            <h5 class="text-end text-white ">Our Professional <br> Team</h5>
+        </div>
+
+        <div class="carousel-wrapper w-75 position-relative" id="advisors">
+            <div class="carousel-inner d-flex gap-4" id="advInner" style="transition: transform 0.4s ease;">
+
+
+
+                <div class="adv-card p-3 shadow">
+                    <img src="img/ad1.jpg" alt="" width="200" height="200"
+                        class="card-img-top rounded-pill border border-3 border-warning ">
+                    <div class="card-body">
+                        <h5 class="card-title text-laranja">John Carter</h5>
+                        <p class="card-text text-secondary">CEO of Company</p>
+                    </div>
+                </div>
+
+                <div class="adv-card p-3 shadow">
+                    <img src="img/ad2.jpg" alt="" width="200" height="200"
+                        class="card-img-top rounded-pill border border-3 border-warning ">
+                    <div class="card-body">
+                        <h5 class="card-title text-laranja">John Carter</h5>
+                        <p class="card-text text-secondary">CEO of Company</p>
+                    </div>
+                </div>
+
+                <div class="adv-card p-3">
+                    <img src="img/ad3.jpg" alt="" width="200" height="200"
+                        class="card-img-top rounded-pill border border-3 border-warning ">
+                    <div class="card-body">
+                        <h5 class="card-title text-laranja">John Carter</h5>
+                        <p class="card-text text-secondary">CEO of Company</p>
+                    </div>
+                </div>
+
+                <div class="adv-card p-3 shadow">
+                    <img src="img/ad4.jpg" alt="" width="200" height="200"
+                        class="card-img-top rounded-pill border border-3 border-warning ">
+                    <div class="card-body">
+                        <h5 class="card-title text-laranja">John Carter</h5>
+                        <p class="card-text text-secondary">CEO of Company</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="carousel-control-prev adv-prev" type="button" data-bs-target="#advisors"
+                data-bs-slide="prev">
+                <span class="carousel-control-prev-icon bg-laranja" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next adv-next" type="button" data-bs-target="#advisors"
+                data-bs-slide="next">
+                <span class="carousel-control-next-icon bg-laranja" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+        </div>
+
+
+
+    </div>
+
+    <!-- LABELS SECTION -->
+
+    <div id="labels" class="d-flex align-items-center justify-content-between mx-5 px-5">
+        <img src="img/p1.PNG" alt="">
+        <img src="img/p2.PNG" alt="">
+        <img src="img/p3.PNG" alt="">
+        <img src="img/p4.PNG" alt="">
+        <img src="img/p5.PNG" alt="">
+    </div>
+
+    <!-- FOOTER SECTION -->
+
+    <footer class="" style="background-color: #F7F7F7;">
+
+         <div class="container-fluid d-flex align-items-center justify-content-between gap-4"
+            style="position: relative;">
+           
+            <div class="caixa shadow text-white d-flex align-items-center justify-content-between bg-laranja "
+                style="position: absolute; left: 4rem; top: -17rem; width: 92%;height: 17rem; padding: 5rem; border-radius: .8rem;">
+
+                <div class="d-flex align-items-center justify-content-between gap-3">
+                      <div class="p-3 rounded-circle" style="background-color: #FBC06F;"><i class="bi bi-telephone-fill text-white fs-1 "></i></div>
+                    <h1>Let's talk about your project</h1>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between gap-5 p-2">
+                 <button class="btn bg-white p-4 rounded-pill text-laranja fw-bold">Call us +1(800) 333 44 55</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid mt-5">
+            <div class="row">
+
+                <!-- Coluna XTRA -->
+                <div class="col-md-4 mb-4 ps-5 me-">
+                    <h1 class="display-5 text-body fw-bold">XTRA.</h1>
+                    <p class="fs-6 text-body">
+                        A company is any entity that engages in business.
+                        Companies can be structured in different ways. For example, your
+                        company can be a sole proprietorship, a partnership, or a corporation.
+                    </p>
+                    <div class="d-flex gap-2 pt-2">
+                        <a href="#" class="btn btn-warning rounded-circle text-white"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-warning rounded-circle text-white"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="btn btn-warning rounded-circle text-white"><i
+                                class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Coluna Useful Links -->
+                <div class="a col-md-4 mb-4">
+                    <h5 class="text-laranja fw-bold fs-3 pb-5">Useful Links</h5>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <ul class="list-unstyled text-body">
+                                <li class="mb-1"><a href="#" class=" text-decoration-none text-body">About Us</a></li>
+                                <li class="mb-1"><a href="#" class=" text-decoration-none text-body">Social Network</a>
+                                </li>
+                                <li class="mb-1"><a href="#" class="text-decoration-none text-body">News</a></li>
+                                <li class="mb-1"><a href="#" class="text-decoration-none text-body">Free Callback</a>
+                                </li>
+                                <li class="mb-1"><a href="#" class="text-decoration-none text-body">Research</a></li>
+                                <li class="mb-1"><a href="#" class="text-decoration-none text-body">Contact Us</a></li>
+                                <li class="mb-1"><a href="#" class="text-decoration-none text-body">Terms</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Team</a></li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Maps</a></li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Careers</a></li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Policy</a></li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Business Guides</a>
+                                </li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Events</a></li>
+                                <li class="mb-1"><a href="#" class="text-body text-decoration-none">Connect</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Office -->
+                <div class="a col-md-4 mb-4">
+                    <h5 class="text-laranja fw-bold fs-3 pb-5">Office</h5>
+                    <ul class="list-unstyled">
+                        <li class="text-body mb-3 d-flex align-items-center gap-1">
+                            <span class="rounded-circle btn-warning p-1 ">
+                                <i class="bi bi-geo-alt-fill text-white"></i>
+                            </span>121 King Street, NewYork
+                        </li>
+
+                        <li class="text-body mb-3 d-flex align-items-center gap-1">
+                            <span class="rounded-circle btn-warning p-1">
+                                <i class="bi bi-telephone-fill text-white"></i>
+                            </span>+1(800) 333 44 55
+                        </li>
+
+                        <li class="text-body mb-3 d-flex align-items-center gap-1">
+                            <span class="rounded-circle btn-warning p-1">
+                                <i class="bi bi-envelope-fill text-white "></i>
+                            </span>newyork@gmail.com
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+
+    <div class="direita d-flex w-100 fundo-preto align-items-center justify-content-between p-3 mt-0">
+        <p class="mb-0 text-white">Copyright © 2025 Xtra Theme. All Rights Reserved.</p>
+        <div class="d-inline">
+            <p class="text-white">Privacy Policy | Contact Us</p>
+        </div>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js">
+
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const inner = document.getElementById('advInner');
+            const cards = Array.from(inner.querySelectorAll('.adv-card'));
+            const prevBtn = document.querySelector('.adv-prev');
+            const nextBtn = document.querySelector('.adv-next');
+
+            let index = 0; // posição atual
+            let cardWidth = 0;
+            let itemsPerView = 1;
+            let maxIndex = 0;
+
+            function recalc() {
+                // largura de um card (inclui padding e border)
+                cardWidth = cards[0].getBoundingClientRect().width;
+                const wrapperWidth = inner.parentElement.getBoundingClientRect().width;
+                itemsPerView = Math.max(1, Math.floor(wrapperWidth / cardWidth));
+                maxIndex = Math.max(0, cards.length - itemsPerView);
+
+                // garante que o index não ultrapasse o máximo
+                if (index > maxIndex) index = maxIndex;
+
+                update();
+            }
+
+            function update() {
+                const translateX = -index * cardWidth;
+                inner.style.transform = `translateX(${translateX}px)`;
+
+                // desativa botões se nos limites
+                prevBtn.disabled = index <= 0;
+                nextBtn.disabled = index >= maxIndex;
+            }
+
+            // eventos dos botões
+            prevBtn.addEventListener('click', () => {
+                index = Math.max(0, index - 1);
+                update();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                index = Math.min(maxIndex, index + 1);
+                update();
+            });
+
+            // recalcular ao redimensionar
+            window.addEventListener('resize', () => {
+                clearTimeout(window._advResizeTimer);
+                window._advResizeTimer = setTimeout(recalc, 120);
+            });
+
+            // espera imagens carregarem para calcular dimensões corretas
+            let loaded = 0;
+            cards.forEach(card => {
+                const img = card.querySelector('img');
+                if (img.complete) {
+                    loaded++;
+                } else {
+                    img.addEventListener('load', () => {
+                        loaded++;
+                        if (loaded === cards.length) recalc();
+                    });
+                }
+            });
+
+            // fallback: recalcula logo
+            setTimeout(recalc, 50);
+        });
+
+    </script>
+
+</body>
+
+</html>
